@@ -1,47 +1,39 @@
 
 SetLayerMedia(background "Fantasy City" -aud true -i true)
 
-CreateCharacter(Neri -e true -i true)
-CreateCharacter(EL -e true -i true)
+CreateCharacter(Elena -e true -i true)
 
-Neri.SetPosition(0.2)
-EL.SetPosition(0.8)
+Elena.SetPosition(0.5)
 
-$neri.affection = 0
-$neri.diaryUnlocked = false
+$ela.affection = 0
+$ela.diaryUnlocked = false
 
-$el.affection = 0
-$el.diaryUnlocked = false
-
-$nerine.diaryUnlocked = false
-
-[wait]Neri.Animate(IdleTalk)
-Neri "good morning my dear~ how have you been?"
-Neri.Animate(Idle)
-
-EL "It's afternoon, Neri!"
+[wait]Elena.Animate(IdleTalk)
+Elena "good morning my dear~ how have you been?"
+Elena.Animate(Idle)
+Elena "It's afternoon, my friend!"
 
 ClearLayerMedia(background -b feathers -spd 0.5)
 
 SetLayerMedia(cinematic -m "~/Graphics/gallery/05_a_look_to_the_garden")
 
-Neri "please gimme summer swimsuit outfit as soon as possible~"
-Neri.Show()
+Elena "please gimme summer swimsuit outfit as soon as possible~"
+Elena.Show()
 
 narrator "Scent's can't wait to see it too!"
 
 wait(1)
 
-Choice "Will you accepted to draw Neri Swimsuit skin?"
+Choice "You're thinking about taking an short break with her, what will you gonna ask?"
 	{
-		-YESSSSSSSSSSSSSSS !!!
-		$neri.affection += 30
-		-DEFINITELY !!!
-		$neri.affection += 10
-		-ABSOLUTELY !!!
-		$neri.affection += 10
-		-OF COURSE I WILL !!!
-		$neri.affection += 50
+		-Ask her to take a tea-break at the garden...
+		$ela.affection += 30
+		-Ask her to go for a walk by the shore...
+		$ela.affection += 10
+		-Ask her to go to the park with you...
+		$ela.affection += 20
+		-Invite her for a dinner tonight!
+		$ela.affection += 50
 	}
 
 if ($neri.affection >= 10)
@@ -53,18 +45,17 @@ if ($neri.affection >= 10)
 Choice "Will you accepted to draw EL Swimsuit skin?"
 	{
 		-YESSSSSSSSSSSSSSS !!!
-		$el.affection += 30
+		$ela.affection += 30
 		-DEFINITELY !!!
-		$el.affection += 10
+		$ela.affection += 10
 		-ABSOLUTELY !!!
-		$el.affection += 10
+		$ela.affection += 10
 		-OF COURSE I WILL !!!
-		$el.affection += 50
+		$ela.affection += 50
 	}
 
-if ($el.affection >= 10)
+if ($ela.affection >= 10)
 {
 	Narrator "your affection with EL has increased!"
-	$el.diaryUnlocked = true 
+	$ela.diaryUnlocked = true 
 }
-

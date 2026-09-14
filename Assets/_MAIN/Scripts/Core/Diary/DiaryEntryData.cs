@@ -51,6 +51,6 @@ public class DiaryEntryData
             return $"Complete memory: {minigameID}";
         }
 
-        return "Unlock at " + requiredAffection + "\n(Current: " + currentAffection + ")";
+        return "Unlock at: " + requiredAffection + " affection" + "\n(Current: " + currentAffection + " pts" + ")";
     }
 }

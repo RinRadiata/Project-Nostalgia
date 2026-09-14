@@ -1,0 +1,58 @@
+$ela.affection = 0
+$ela.diaryUnlocked = true
+$ela.minigame.Lune.completed = false
+$ela.minigame.Lune.perfect = false
+$ela.diary.Lune.unlocked = false
+$nerine.affection = 0
+$Nerine.diary.Lune.unlocked = false
+
+SetLayerMedia(background "Fantasy City" -aud false -i true)
+PlayAmbience(OpusFlower -vol 1)
+
+CreateCharacter(Elena -e true -i true)
+CreateCharacter(Nerine -e false -i true)
+
+Elena.SetPosition(0.2)
+Nerine.SetPosition(0.8)
+
+[wait]Elena.Animate(IdleTalkMove)
+Elena "This is was not what i ment! idk if it was his fault or not...{c}Like if i was waiting for you for so long..."
+
+Elena.Animate(Idle)
+
+Choice "What do you feel?"
+{
+    -Warm
+        $Elena.affection += 5
+
+    -Confused
+        $Elena.affection += 3
+
+    -Nothing
+        $Elena.affection += 1
+}
+
+if ($Elena.affection >= 5)
+{
+    Narrator "your affection with Elena has increased!"
+    $ela.diaryUnlocked = true
+    $ela.diary.Lune.unlocked = true
+}
+
+Nerine.Show()
+
+Nerine "I see... I can feel your emotions, Elena. But you must focus on the fragments of your memories. They are the key to understanding your past."
+
+Elena "Fragments... I can't see them clearly."
+
+if ($Elena.affection >= 5)
+{
+    Narrator "A memory begins to surface..."
+
+    playminigame(Lune -char Elena -scene Minigame_Memory1)
+    $Elena.diary.Lune.unlocked = true
+}
+else
+{
+    Elena "No... it is still too faint."
+}

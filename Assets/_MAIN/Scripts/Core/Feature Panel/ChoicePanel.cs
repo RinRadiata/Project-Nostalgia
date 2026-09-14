@@ -37,7 +37,7 @@ public class ChoicePanel : MonoBehaviour
         cg = new CanvasGroupController(this, canvasGroup);
 
         cg.alpha = 0;
-        cg.SetInteractableState(active: false); //so we can interact with the choices when it's not on screen
+        cg.SetInteractableState(active: false); //so we can't interact with the choices when it's not on screen
     }
 
     public void Show(string question, string[] choices)
@@ -150,5 +150,4 @@ public class ChoicePanel : MonoBehaviour
         public LayoutElement layout;
 
     }
-
 }
