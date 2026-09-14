@@ -18,11 +18,10 @@ ClearLayerMedia(background -b feathers -spd 0.5)
 SetLayerMedia(cinematic -m "~/Graphics/gallery/05_a_look_to_the_garden")
 
 Elena "please gimme summer swimsuit outfit as soon as possible~"
-Elena.Show()
+
+[wait]Elena.Show()
 
 narrator "Scent's can't wait to see it too!"
-
-wait(1)
 
 Choice "You're thinking about taking an short break with her, what will you gonna ask?"
 	{
@@ -36,10 +35,10 @@ Choice "You're thinking about taking an short break with her, what will you gonn
 		$ela.affection += 50
 	}
 
-if ($neri.affection >= 10)
+if ($ela.affection >= 10)
 {
-	Narrator "your affection with Neri has increased!"
-	$neri.diaryUnlocked = true 
+	Narrator "your affection with Elena has increased!"
+	$ela.diaryUnlocked = true
 }
 
 Choice "Will you accepted to draw EL Swimsuit skin?"
@@ -54,8 +53,5 @@ Choice "Will you accepted to draw EL Swimsuit skin?"
 		$ela.affection += 50
 	}
 
-if ($ela.affection >= 10)
-{
-	Narrator "your affection with EL has increased!"
-	$ela.diaryUnlocked = true 
-}
+wait(1)
+narrator "the question define your personality for this route!"
