@@ -16,19 +16,19 @@ Elena.SetPosition(0.2)
 Nerine.SetPosition(0.8)
 
 [wait]Elena.Animate(IdleTalkMove)
-Elena "This is was not what i ment! idk if it was his fault or not...{c}Like if i was waiting for you for so long..."
+Elena "Can LalaFish tell me how to say 'hello' in fish language?"
 
 Elena.Animate(Idle)
 
-Choice "What do you feel?"
+Choice "What are you gonna tell her?"
 {
-    -Warm
+    -Blub blub blub...ooo (fish language)
         $Elena.affection += 5
 
-    -Confused
+    -I'm NOT A FISH!
         $Elena.affection += 3
 
-    -Nothing
+    -@$&@*@
         $Elena.affection += 1
 }
 
